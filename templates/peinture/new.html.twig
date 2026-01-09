@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une peinture{% endblock %}
+
+{% block body %}
+
+<h1 style="margin-bottom:20px;">🎨 Ajouter une nouvelle peinture</h1>
+
+<form method="post" action="/ajoute" style="max-width:600px; margin:auto;">
+{# <div style="margin-bottom:15px;">
+        <label>Id</label>
+        <input type="text" name="id" required
+               style="width:100%; padding:12px; border-radius:10px; border:none;">
+    </div> #}
+
+    <div style="margin-bottom:15px;">
+        <label>Titre</label>
+        <input type="text" name="titre" required
+               style="width:100%; padding:12px; border-radius:10px; border:none;">
+    </div>
+
+    <div style="margin-bottom:15px;">
+        <label>Artiste</label>
+        <input type="text" name="artiste" required
+               style="width:100%; padding:12px; border-radius:10px; border:none;">
+    </div>
+
+    <div style="margin-bottom:15px;">
+        <label>Dimensions</label>
+        <input type="text" name="dimensions" placeholder="ex: 50x70 cm"
+               style="width:100%; padding:12px; border-radius:10px; border:none;">
+    </div>
+
+    <div style="margin-bottom:15px;">
+        <label>Technique</label>
+        <input type="text" name="technique" placeholder="Huile, Acrylique..."
+               style="width:100%; padding:12px; border-radius:10px; border:none;">
+    </div>
+
+    <div style="margin-bottom:25px;">
+        <label>Date de création</label>
+        <input type="date" name="date" required
+               style="width:100%; padding:12px; border-radius:10px; border:none;">
+    </div>
+
+    <div style="display:flex; gap:15px;">
+        <button type="submit" class="btn">✔ Enregistrer</button>
+        <a href="/" class="btn"
+           style="background:#999;">⬅ Retour</a>
+    </div>
+
+</form>
+
+{% endblock %}

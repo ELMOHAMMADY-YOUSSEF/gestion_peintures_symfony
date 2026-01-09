@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des peintures{% endblock %}
+
+{% block body %}
+<h1>Liste des peintures</h1>
+
+<a href="/new" class="btn">+ Ajouter peinture</a>
+
+<table style="width:100%; margin-top:20px; color:white;">
+    <tr>
+        <th>Id</th>
+        <th>Titre</th>
+        <th>Artiste</th>
+        <th>Dimensions</th>
+        <th>Technique</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for p in peintures %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.titre }}</td>
+        <td>{{ p.artiste }}</td>
+        <td>{{ p.dimensions }}</td>
+        <td>{{ p.technique }}</td>
+        <td>{{ p.date|date('Y-m-d') }}</td>
+        <td>
+            <a href="modifier/{{p.id}}"
+               class="btn">Modifier</a>
+            <a href="supprimer/{{p.id}}"
+               class="btn"
+               onclick="return confirm('Voulez-vous vraiment supprimer cette peinture ?');">
+               Supprimer
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

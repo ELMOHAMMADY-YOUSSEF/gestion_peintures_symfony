@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ peinture.titre }}{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h2>✏️ Modifier la Peinture</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/update">
+                <div class="mb-3">
+                        <input type="hidden" name="id" value="{{ peinture.id }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="titre" class="form-label">Titre de l'œuvre *</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="titre" 
+                               name="titre" 
+                               value="{{ peinture.titre }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="artiste" class="form-label">Nom de l'artiste *</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="artiste" 
+                               name="artiste" 
+                               value="{{ peinture.artiste }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="dimensions" class="form-label">Dimensions *</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="dimensions" 
+                               name="dimensions" 
+                               value="{{ peinture.dimensions }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="technique" class="form-label">Technique utilisée *</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="technique" 
+                               name="technique" 
+                               value="{{ peinture.technique }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date de création *</label>
+                        <input type="date" 
+                               class="form-control" 
+                               id="date" 
+                               name="date" 
+                               value="{{ peinture.date|date('Y-m-d') }}"
+                               required>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/" class="btn btn-secondary">
+                            ← Retour
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            💾 Mettre à jour
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

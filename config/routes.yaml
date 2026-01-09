@@ -3,3 +3,30 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+
+index:
+    path : /
+    controller: App\Controller\PeintureController::index
+
+new:
+    path : /new
+    controller: App\Controller\PeintureController::new
+
+ajoute:
+    path : /ajoute
+    controller: App\Controller\PeintureController::ajoute
+
+modifier/{id} :
+    path : /modifier/{id}
+    controller: App\Controller\PeintureController::modifier
+
+update:
+    path : /update
+    controller: App\Controller\PeintureController::update
+
+supprimer:
+    path : /supprimer/{id}
+    controller: App\Controller\PeintureController::supprimer
+
+
+
